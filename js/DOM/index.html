@@ -1,0 +1,178 @@
+<!DOCTYPE html> <!-- Declares this document as a standard HTML5 web page -->
+<html lang="en" class="w-full h-full m-0 p-0 overflow-x-hidden"> <!-- Root element covering full width and height with hidden horizontal overflow -->
+<head> <!-- Header section containing page configuration, styling, and metadata -->
+  <meta charset="UTF-8"> <!-- Specifies standard UTF-8 character encoding for displaying symbols and text -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Ensures proper mobile rendering and responsive scaling -->
+  <title>Aether - Premium Weather Dashboard</title> <!-- Tab title displaying the name of our elegant weather app -->
+  <script src="https://cdn.tailwindcss.com"></script> <!-- Imports the Tailwind CSS utility-first style library from CDN -->
+  <script> <!-- Configures Tailwind custom themes for our premium visual aesthetics -->
+    tailwind.config = { <!-- Defines Tailwind configuration object for customizing style rules -->
+      theme: { <!-- Extends standard themes to build our customized dynamic palettes -->
+        extend: { <!-- Extends default spacing, shadows, and gradients for glassmorphism -->
+          fontFamily: { <!-- Defines elegant custom sans-serif typography using modern fonts -->
+            sans: ['Outfit', 'Inter', 'sans-serif'], <!-- Sets Outfit and Inter as priority fonts for modern tech aesthetic -->
+          }, <!-- Closes fontFamily configuration -->
+          boxShadow: { <!-- Defines rich glowing drop shadows to enhance glassmorphism depth -->
+            'glass': '0 8px 32px 0 rgba(0, 0, 0, 0.25)', <!-- Soft dark shadow combined with frosted borders -->
+            'glow': '0 0 20px rgba(255, 255, 255, 0.1)', <!-- Subtle white glow for active interactive components -->
+          } <!-- Closes boxShadow definitions -->
+        } <!-- Closes theme extend block -->
+      } <!-- Closes config theme block -->
+    } <!-- Closes tailwind config object -->
+  </script> <!-- Closes the Tailwind custom script tag -->
+  <link rel="preconnect" href="https://fonts.googleapis.com"> <!-- Preconnects to Google Fonts domain to optimize typography download speed -->
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin> <!-- Preconnects securely to Google Font assets to prevent render blocking -->
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet"> <!-- Downloads the beautiful Outfit font with multiple weights -->
+  <style> <!-- Custom stylesheet for specialized animations and smooth transitions -->
+    #weather-bg { <!-- Custom CSS target block to set atmospheric cloud background styles -->
+      background-image: linear-gradient(rgba(15, 23, 42, 0.35), rgba(15, 23, 42, 0.65)), url('https://images.unsplash.com/photo-1495616811223-4d98c6e9c869?q=80&w=1920&auto=format&fit=crop'); <!-- Default background combines dark gradients with stunning high-resolution yellow and orange cloud photograph -->
+      background-size: cover; <!-- Forces background image to cover full body area without distortion -->
+      background-position: center; <!-- Centers image horizontally and vertically in body context -->
+      background-attachment: fixed; <!-- Keeps background static during scrolling to enhance physical depth -->
+    } <!-- Closes background selector -->
+    .glass-panel { <!-- CSS class for frosted-glass glassmorphism container panels -->
+      background: rgba(255, 255, 255, 0.02); <!-- Highly transparent white fill to let cloud background show through clearly -->
+      backdrop-filter: blur(20px); <!-- Blurs underlying elements to simulate semi-transparent frosted physical glass -->
+      -webkit-backdrop-filter: blur(20px); <!-- Supports backdrop blur on Safari and iOS Webkit browsers -->
+      border: 1px solid rgba(255, 255, 255, 0.1); <!-- Minimal light border to define shapes clearly in space -->
+    } <!-- Closes glass-panel class definition -->
+    .glass-input { <!-- CSS class for glassy, input field fields -->
+      background: rgba(255, 255, 255, 0.02); <!-- Very subtle translucent fill matching the overall ultra-transparent theme -->
+      border: 1px solid rgba(255, 255, 255, 0.08); <!-- Minimal border to distinguish interactive input areas -->
+    } <!-- Closes glass-input class definition -->
+    .glass-input:focus { <!-- Adds styled state modifications when inputs are actively focused -->
+      background: rgba(255, 255, 255, 0.08); <!-- Darkens slightly on focus to provide dynamic user feedback -->
+      border-color: rgba(255, 255, 255, 0.25); <!-- Brightens the border to signal active editing input -->
+      box-shadow: 0 0 15px rgba(255, 255, 255, 0.05); <!-- Adds a soft white halo glow to focus area -->
+    } <!-- Closes glass-input:focus class definition -->
+    @keyframes pulse-slow { <!-- Creates custom keyframes for smooth breathing pulse animation -->
+      0%, 100% { transform: scale(1); opacity: 0.9; } <!-- Start and end frames have default size and opacity -->
+      50% { transform: scale(1.01); opacity: 1; } <!-- Middle frame increases size slightly and becomes solid -->
+    } <!-- Closes pulse-slow animation keyframes -->
+    .animate-pulse-slow { <!-- Class linking custom slow pulse animation to items -->
+      animation: pulse-slow 6s infinite ease-in-out; <!-- Triggers breathing pulse over six seconds continuously -->
+    } <!-- Closes animate-pulse-slow class definition -->
+    .transition-theme { <!-- CSS class to enable ultra-smooth transitions on all weather-reactive backgrounds -->
+      transition: background 1.5s ease-in-out, transform 0.5s ease; <!-- Animates background colors and transformations slowly -->
+    } <!-- Closes transition-theme class definition -->
+  </style> <!-- Closes style block -->
+</head> <!-- Closes the head tag -->
+<body id="weather-bg" class="w-full min-h-screen font-sans flex items-center justify-center p-3 md:p-6 transition-theme text-white selection:bg-white/20 m-0 overflow-y-auto"> <!-- Main page body with dynamic gradient, centering styles, padding, and text styling -->
+  <div class="w-full max-w-4xl flex flex-col gap-6 relative z-10"> <!-- Container wrapper controlling content limits, vertical spacing, and layering -->
+    <header class="flex flex-col md:flex-row justify-between items-center gap-4 w-full"> <!-- Responsive header dividing search and system actions -->
+      <div class="flex items-center gap-3"> <!-- Grouping logo and application title -->
+        <div class="p-2.5 bg-white/5 rounded-2xl glass-panel shadow-glass flex items-center justify-center animate-pulse-slow"> <!-- Beautiful background capsule holding logo -->
+          <svg class="w-7 h-7 text-amber-400" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"> <!-- Visual vector weather icon logo -->
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1.5M12 19.5V21M4.22 4.22l1.06 1.06M17.72 17.72l1.06 1.06M3 12h1.5M19.5 12H21M4.22 19.78l1.06-1.06M17.72 6.28l1.06-1.06M12 7a5 5 0 100 10 5 5 0 000-10z" /> <!-- Sunny vector geometry forming circular radiating sun rays -->
+          </svg> <!-- Closes weather logo SVG -->
+        </div> <!-- Closes logo capsule wrapper -->
+        <div> <!-- Container for textual application branding -->
+          <h1 class="text-2xl font-bold tracking-wider bg-gradient-to-r from-white via-slate-100 to-indigo-200 bg-clip-text text-transparent">AETHER</h1> <!-- Beautiful application title with clipping gradient text -->
+          <p class="text-xs text-slate-400 tracking-widest font-light">ELEGANT WEATHER ATMOSPHERE</p> <!-- Subtitle detailing premium app mission -->
+        </div> <!-- Closes text branding container -->
+      </div> <!-- Closes branding group -->
+      <div class="flex items-center gap-3 w-full md:w-auto justify-end"> <!-- Control zone containing active Celsius/Fahrenheit temperature slider toggle -->
+        <span class="text-xs tracking-wider text-slate-400 font-medium">UNIT:</span> <!-- Label indicating unit selection options -->
+        <div class="relative glass-panel rounded-full p-1 flex items-center w-28 h-10 select-none shadow-glass"> <!-- Capsule frame for temperature system selector -->
+          <div id="unit-slider" class="absolute top-1 left-1 bottom-1 w-[50px] bg-gradient-to-r from-amber-400 to-orange-500 rounded-full transition-all duration-300 shadow-md"></div> <!-- Moving colored highlight background indicator -->
+          <button id="btn-celsius" class="w-1/2 h-full flex items-center justify-center z-10 text-xs font-bold text-slate-900 transition-colors duration-300 focus:outline-none" onclick="toggleUnit('C')">°C</button> <!-- Button selecting metric system -->
+          <button id="btn-fahrenheit" class="w-1/2 h-full flex items-center justify-center z-10 text-xs font-bold text-white transition-colors duration-300 focus:outline-none" onclick="toggleUnit('F')">°F</button> <!-- Button selecting imperial system -->
+        </div> <!-- Closes capsule unit frame -->
+      </div> <!-- Closes control zone -->
+    </header> <!-- Closes header section -->
+    <main class="grid grid-cols-1 lg:grid-cols-12 gap-6 w-full items-start"> <!-- Main content layout consisting of input search, primary card, details and forecasts -->
+      <section class="lg:col-span-4 flex flex-col gap-6 w-full"> <!-- Left panel section dedicated to inputs and geographic searches -->
+        <div class="glass-panel p-5 rounded-3xl shadow-glass flex flex-col gap-4"> <!-- Glass block wrapper organizing interactive city input components -->
+          <h2 class="text-sm font-semibold tracking-wider text-slate-300 uppercase">Search City</h2> <!-- Search module section header -->
+          <div class="relative flex items-center w-full"> <!-- Input wrapping layer facilitating icon alignment inside -->
+            <input type="text" id="city-input" placeholder="e.g., Accra, London, Tokyo..." class="w-full py-3 pl-4 pr-12 rounded-2xl glass-input text-white placeholder-slate-400 text-sm focus:outline-none transition-all duration-300 font-medium" onkeydown="handleSearchKey(event)"> <!-- Interactive text input for city query -->
+            <button id="search-button" class="absolute right-2 p-2 hover:bg-white/10 active:scale-95 text-slate-300 hover:text-white rounded-xl transition-all duration-200" onclick="searchCity()"> <!-- Styled submit button inside the text-field -->
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"> <!-- Search magnifying glass vector icon -->
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" /> <!-- standard circle with diagnostic search ray -->
+              </svg> <!-- Closes search icon SVG -->
+            </button> <!-- Closes button query trigger -->
+          </div> <!-- Closes input wrapping layer -->
+          <div class="flex gap-2 w-full"> <!-- Grouping for geolocation helper button -->
+            <button class="w-full py-2.5 px-4 bg-white/5 hover:bg-white/10 active:scale-[0.98] glass-panel rounded-2xl text-xs font-semibold tracking-wider flex items-center justify-center gap-2 transition-all duration-200 hover:shadow-glow" onclick="fetchLocationWeather()"> <!-- Button utilizing browser geolocation API -->
+              <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"> <!-- Location marker standard SVG icon -->
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" /> <!-- Center locator inner circle -->
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" /> <!-- Outer dropping pointer pin marker path -->
+              </svg> <!-- Closes pin marker SVG -->
+              Detect My Location <!-- Text action description for coordinate locating -->
+            </button> <!-- Closes geolocation locator button -->
+          </div> <!-- Closes geolocation helper action container -->
+        </div> <!-- Closes glass search wrapper panel -->
+        <div class="glass-panel p-5 rounded-3xl shadow-glass flex flex-col gap-3"> <!-- Glass container preserving historical search terms and shortcuts -->
+          <div class="flex justify-between items-center"> <!-- Row layout displaying titles alongside clear history triggers -->
+            <h3 class="text-xs font-bold tracking-widest text-slate-400 uppercase">Recent Searches</h3> <!-- Section title tracking previous locations -->
+            <button class="text-[10px] tracking-wider text-slate-400 hover:text-rose-400 font-semibold uppercase hover:underline transition-colors" onclick="clearHistory()">Clear</button> <!-- Button clearing recent inputs storage -->
+          </div> <!-- Closes row headers layout -->
+          <div id="recent-list" class="flex flex-wrap gap-2 max-h-48 overflow-y-auto pr-1"> <!-- Scrollable container list populated with previously typed queries -->
+            <!-- Populated via Javascript dynamically with elegant pill elements -->
+          </div> <!-- Closes scrollable history listing container -->
+        </div> <!-- Closes historical list panel -->
+      </section> <!-- Closes left inputs panels column -->
+      <section class="lg:col-span-8 flex flex-col gap-6 w-full"> <!-- Right workspace segment showing outputs, metrics, and forecasts -->
+        <div id="weather-card" class="glass-panel p-6 md:p-8 rounded-3xl shadow-glass relative overflow-hidden transition-all duration-500 animate-pulse-slow border-white/20"> <!-- Frosted glass current status weather panel showing weather illustrations -->
+          <div class="absolute -right-16 -top-16 w-64 h-64 bg-amber-400/5 rounded-full blur-3xl pointer-events-none transition-all duration-1000" id="card-glow"></div> <!-- Decorative glowing light behind current status content -->
+          <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 relative z-10"> <!-- Header layout inside primary visual card containing parameters -->
+            <div class="flex flex-col gap-2"> <!-- City labels and description text wrappers -->
+              <span id="card-country" class="text-[10px] font-bold tracking-widest bg-white/10 px-3 py-1 rounded-full text-white/90 w-max uppercase border border-white/5">LOCAL WEATHER</span> <!-- Region status tag indicator badge -->
+              <h2 id="card-city" class="text-3xl md:text-4xl font-extrabold tracking-tight">Accra</h2> <!-- Primary label for city showing results -->
+              <p id="card-date" class="text-xs font-medium text-slate-300">Saturday, 30 May 2026</p> <!-- Live clock date tracking weather information -->
+            </div> <!-- Closes labels wrappers -->
+            <div class="flex items-center gap-4"> <!-- Temperature metrics with weather illustrative icons -->
+              <div id="weather-illustration" class="w-20 h-20 flex items-center justify-center scale-100 transition-all duration-500"> <!-- Weather illustration icon visualizer box -->
+                <!-- SVG Weather Icon populated dynamically via JavaScript -->
+              </div> <!-- Closes weather illustration box -->
+              <div class="flex flex-col text-right"> <!-- Aligning degrees numeric strings with textual descriptions -->
+                <span id="card-temp" class="text-5xl md:text-6xl font-black tracking-tighter leading-none select-none">28°</span> <!-- Large display highlighting weather temperature -->
+                <span id="card-description" class="text-sm font-semibold text-amber-300 tracking-wide mt-1 uppercase">Warm Sunny</span> <!-- Short state description text label -->
+              </div> <!-- Closes alignment labels columns -->
+            </div> <!-- Closes metrics row layouts -->
+          </div> <!-- Closes primary visual card header layout -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-8 pt-6 border-t border-white/5 relative z-10"> <!-- Subsections grid laying out extra metrics -->
+            <div class="flex flex-col p-3 rounded-2xl bg-white/5 hover:bg-white/10 transition-colors border border-white/5"> <!-- Card representing wind direction metrics -->
+              <span class="text-[10px] tracking-wider text-slate-400 uppercase font-semibold">Wind Speed</span> <!-- Wind metrics details label title -->
+              <span id="detail-wind" class="text-lg font-bold mt-1">12 km/h</span> <!-- Parameter displaying wind numerical speed values -->
+              <span class="text-[10px] text-slate-300 mt-0.5">Gentle Breeze</span> <!-- Sub-text categorizing descriptive wind values -->
+            </div> <!-- Closes wind card container -->
+            <div class="flex flex-col p-3 rounded-2xl bg-white/5 hover:bg-white/10 transition-colors border border-white/5"> <!-- Card representing relative ambient humidity metrics -->
+              <span class="text-[10px] tracking-wider text-slate-400 uppercase font-semibold">Humidity</span> <!-- Humidity metrics details label title -->
+              <span id="detail-humidity" class="text-lg font-bold mt-1">78%</span> <!-- Parameter displaying humidity numerical percentage values -->
+              <div class="w-full bg-white/10 h-1 rounded-full mt-2 overflow-hidden"> <!-- Slider track representing relative humidity graphically -->
+                <div id="humidity-bar" class="bg-gradient-to-r from-sky-400 to-indigo-500 h-full rounded-full transition-all duration-500" style="width: 78%"></div> <!-- Filled colored scale tracking humidity status percentage -->
+              </div> <!-- Closes slider track -->
+            </div> <!-- Closes humidity card container -->
+            <div class="flex flex-col p-3 rounded-2xl bg-white/5 hover:bg-white/10 transition-colors border border-white/5"> <!-- Card representing visual view distance properties -->
+              <span class="text-[10px] tracking-wider text-slate-400 uppercase font-semibold">Visibility</span> <!-- Visibility metrics details label title -->
+              <span id="detail-visibility" class="text-lg font-bold mt-1">10 km</span> <!-- Parameter displaying visibility numerical range values -->
+              <span class="text-[10px] text-slate-300 mt-0.5">Perfect Clear</span> <!-- Sub-text describing overall visibility status details -->
+            </div> <!-- Closes visibility card container -->
+            <div class="flex flex-col p-3 rounded-2xl bg-white/5 hover:bg-white/10 transition-colors border border-white/5"> <!-- Card representing barometric air pressure values -->
+              <span class="text-[10px] tracking-wider text-slate-400 uppercase font-semibold">Pressure</span> <!-- Pressure metrics details label title -->
+              <span id="detail-pressure" class="text-lg font-bold mt-1">1013 hPa</span> <!-- Parameter displaying atmospheric numerical pressure readings -->
+              <span class="text-[10px] text-slate-300 mt-0.5 font-medium">Standard Sea</span> <!-- Sub-text categorizing standard barometric sea-level states -->
+            </div> <!-- Closes pressure card container -->
+          </div> <!-- Closes extra metrics subsections grid layout -->
+        </div> <!-- Closes primary visual card panel container -->
+        <div class="glass-panel p-6 rounded-3xl shadow-glass"> <!-- Forecast glass panel containing future outlook data lists -->
+          <h3 class="text-sm font-bold tracking-wider text-slate-300 uppercase mb-4 flex items-center gap-2"> <!-- Forecast module dynamic header title -->
+            <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"> <!-- Trend tracker arrow chart standard vector icon -->
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" /> <!-- Trend tracking vector line segments -->
+            </svg> <!-- Closes trend icon SVG -->
+            5-Day Extended Weather Outlook <!-- Header description title label -->
+          </h3> <!-- Closes forecast module header -->
+          <div id="forecast-list" class="grid grid-cols-1 sm:grid-cols-5 gap-3"> <!-- Five column grid layout containing daily weather outlook records -->
+            <!-- Populated via Javascript dynamically with forecast elements -->
+          </div> <!-- Closes forecast outlook cards grid container -->
+        </div> <!-- Closes forecast glass panel container -->
+      </section> <!-- Closes right workspace column segment -->
+    </main> <!-- Closes main grid layout components -->
+    <footer class="text-center py-4 border-t border-white/5 mt-4"> <!-- Footer container showcasing credits and license properties -->
+      <p class="text-[11px] text-slate-500 font-light tracking-widest uppercase">Design & Code engineered with elegant Tailwind glassmorphism aesthetics • 2026</p> <!-- Credit description label details -->
+    </footer> <!-- Closes footer layout container -->
+  </div> <!-- Closes screen layout limit container -->
+  <script src="main.js"></script> <!-- Link script executing logic modules inside main.js script -->
+</body> <!-- Closes the body tag -->
+</html> <!-- Closes standard HTML container -->
